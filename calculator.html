@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1 class="siteTitle">CGPA Calculator</h1>
+        
+        <p id="selectedUni" class="subtitle"></p>
+        
+        <div class="controls-grid">
+            <div class="section">
+                <label>Calculation Method</label>
+                <select id="method" onchange="generateInputs()">
+                    <option value="marks">Marks</option>
+                    <option value="grade">Grade</option>
+                </select>
+            </div>
+            <div class="section">
+                <label>Number of Courses</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="courseCount" min="1" placeholder="e.g. 5" onkeypress="if(event.key === 'Enter') generateInputs()">
+                    <button onclick="generateInputs()">Create</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="inputs"></div>
+
+        <button class="calculateBtn" onclick="calculateGPA()" style="display: none;" id="calcBtn">Calculate CGPA</button>
+
+        <div id="resultSection">
+            <table id="resultTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Credit</th>
+                        <th>Grade</th>
+                        <th>Point</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <h2 id="gpa"></h2>
+            <canvas id="chart"></canvas>
+        </div>
+    </div>
+
+    <footer class="siteFooter">
+        <p>&copy; 2026 All Rights Reserved.</p>
+        <p>Developed by <strong>Shahadat Haque Fardin</strong></p>
+        <div class="footer-links">
+            <a href="https://github.com/Shahadat468" target="_blank">GitHub</a> | 
+            <a href="https://www.linkedin.com/in/shahadat-haque-fardin-77b084356/" target="_blank">LinkedIn</a> | 
+            <a href="mailto:shahadathaque468@gmail.com">Email</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
